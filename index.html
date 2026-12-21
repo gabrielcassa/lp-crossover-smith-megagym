@@ -583,6 +583,37 @@ body{background:#000}
 .ship-r .btn{padding:14px 24px;font-size:13px;min-height:48px}
 .final-smith{position:relative;width:min(340px,62vw);margin:0 auto 26px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.8))}
 .sticky-cta .p b span{font:inherit;color:inherit}
+/* ===== Home gyms de clientes (carrossel) ===== */
+.ugc{padding:clamp(70px,9vw,130px) 0;background:var(--ink-2);border-block:1px solid var(--line);overflow:hidden}
+.ugc-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.ugc-top .sec-head{margin-bottom:0}
+.ugc-rate{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-top:4px}
+.ugc-rate b{color:var(--text);font-weight:800}
+.ugc-stars{color:#ffd000;letter-spacing:2px;font-size:16px}
+.ugc-nav{display:flex;gap:10px}
+.ugc-nav button{width:52px;height:52px;border-radius:999px;border:1px solid var(--line-2);display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s}
+.ugc-nav button:hover{background:var(--orange);border-color:var(--orange);color:#000}
+.ugc-nav button:disabled{opacity:.35;pointer-events:none}
+.ugc-nav svg{width:20px;height:20px}
+.ugc-scroll{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--gutter),calc((100vw - 1320px)/2 + var(--gutter)));-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.ugc-scroll::-webkit-scrollbar{display:none}
+.ugc-track{display:flex;gap:16px;width:max-content;padding:0 max(var(--gutter),calc((100vw - 1320px)/2 + var(--gutter)))}
+.ugc-card{scroll-snap-align:start;width:clamp(250px,24vw,300px);flex:none;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--ink-3);border:1px solid var(--line)}
+.ugc-media{position:relative;aspect-ratio:9/14;background:#000;overflow:hidden}
+.ugc-media img,.ugc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ugc-tag{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(10,10,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ugc-tag i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.ugc-snd{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:999px;background:rgba(10,10,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;transition:background .3s,color .3s}
+.ugc-snd:hover,.ugc-snd.on{background:var(--orange);color:#000}
+.ugc-snd svg{width:20px;height:20px}
+.ugc-snd .w{display:none}.ugc-snd.on .w{display:inline}.ugc-snd.on .x{display:none}
+.ugc-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ugc-body q{font-size:15px;line-height:1.5;color:var(--text);quotes:"\201C" "\201D"}
+.ugc-who{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.ugc-who b{color:var(--text);font-weight:800}
+.ugc-who .st{color:#ffd000;letter-spacing:1px;font-size:12px}
+.ugc-note{margin-top:22px;font-size:12px;color:var(--muted-2)}
+@media (max-width:600px){.ugc-nav{display:none}.ugc-card{width:76vw}}
 </style>
 </head>
 <body>
@@ -918,6 +949,36 @@ body{background:#000}
   </div>
 </section>
 
+<!-- HOME GYMS DE CLIENTES -->
+<section class="ugc" id="clientes" aria-label="Home gyms de clientes">
+  <div class="wrap">
+    <div class="ugc-top">
+      <div class="sec-head">
+        <span class="eyebrow rv">Quem já tem em casa</span>
+        <h2 class="display rv">Já está na casa <span class="o">de muita gente.</span></h2>
+        <p class="ugc-rate rv"><span class="ugc-stars" aria-hidden="true">★★★★★</span><span><b>5,0</b> em 15 avaliações de clientes na loja MegaGym</span></p>
+      </div>
+      <div class="ugc-nav"><button type="button" data-ugc="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-ugc="1" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
+    </div>
+  </div>
+  <div class="ugc-scroll">
+    <div class="ugc-track">
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Vídeo de cliente</span><video src="assets/ugc-v4.mp4" poster="assets/ugc-v4.webp" muted loop playsinline preload="none" aria-label="Vídeo de cliente mostrando a academia em casa"></video><button class="ugc-snd" type="button" aria-label="Ativar som do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button></div><div class="ugc-body"><p class="ugc-cap">Antes x depois: de sala vazia a academia em casa.</p><div class="ugc-who"><b>Cliente MegaGym</b></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Foto de cliente</span><img src="assets/ugc-f4.webp" alt="Multi Crossover Smith montado na casa de Nadja M." loading="lazy" width="375" height="500"></div><div class="ugc-body"><q>O aparelho é robusto e com ótimo acabamento [...] Para ter sua própria academia em casa é ótimo e a equipe de vendas foi muito atenciosa. Recomendo!</q><div class="ugc-who"><b>Nadja M.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Vídeo de cliente</span><video src="assets/ugc-v3.mp4" poster="assets/ugc-v3.webp" muted loop playsinline preload="none" aria-label="Vídeo de cliente mostrando a academia em casa"></video><button class="ugc-snd" type="button" aria-label="Ativar som do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button></div><div class="ugc-body"><q>Minha academia ficou linda... e completinha... estamos adorando.</q><div class="ugc-who"><b>Rcardo C.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Foto de cliente</span><img src="assets/ugc-f1.webp" alt="Multi Crossover Smith montado na casa de Lucas S." loading="lazy" width="375" height="500"></div><div class="ugc-body"><q>Excelente equipamento! Chegou antes do prazo, fácil montagem e perfeito pra fazer os exercícios. Recomendo.</q><div class="ugc-who"><b>Lucas S.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Vídeo de cliente</span><video src="assets/ugc-v5.mp4" poster="assets/ugc-v5.webp" muted loop playsinline preload="none" aria-label="Vídeo de cliente mostrando a academia em casa"></video><button class="ugc-snd" type="button" aria-label="Ativar som do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button></div><div class="ugc-body"><p class="ugc-cap">Cliente mostrando a academia que montou em casa.</p><div class="ugc-who"><b>Cliente MegaGym</b></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Foto de cliente</span><img src="assets/ugc-f3.webp" alt="Multi Crossover Smith montado na casa de Juliana M." loading="lazy" width="375" height="500"></div><div class="ugc-body"><q>Estou simplesmente apaixonada pela minha estação crossover! Ela superou todas as minhas expectativas.</q><div class="ugc-who"><b>Juliana M.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Vídeo de cliente</span><video src="assets/ugc-v1.mp4" poster="assets/ugc-v1.webp" muted loop playsinline preload="none" aria-label="Vídeo de cliente mostrando a academia em casa"></video><button class="ugc-snd" type="button" aria-label="Ativar som do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button></div><div class="ugc-body"><q>Este Multi Crossover com Smith ficou ótimo, com o Smith frontal ficou bastante funcional.</q><div class="ugc-who"><b>Renato R.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Foto de cliente</span><img src="assets/ugc-f2.webp" alt="Multi Crossover Smith montado na casa de Claudio R." loading="lazy" width="375" height="500"></div><div class="ugc-body"><q>Produto de ótima qualidade, estou muito satisfeito.</q><div class="ugc-who"><b>Claudio R.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Vídeo de cliente</span><video src="assets/ugc-v2.mp4" poster="assets/ugc-v2.webp" muted loop playsinline preload="none" aria-label="Vídeo de cliente mostrando a academia em casa"></video><button class="ugc-snd" type="button" aria-label="Ativar som do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button></div><div class="ugc-body"><q>Muito bem construído, muito bem acabado, uma infinidade de possibilidades de exercícios.</q><div class="ugc-who"><b>Support F.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Foto de cliente</span><img src="assets/ugc-f5.webp" alt="Multi Crossover Smith montado na casa de Jeovana L." loading="lazy" width="375" height="500"></div><div class="ugc-body"><q>O equipamento é bonito, robusto [...] e funciona perfeitamente para os treinos em casa.</q><div class="ugc-who"><b>Jeovana L.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+      <article class="ugc-card"><div class="ugc-media"><span class="ugc-tag"><i></i>Foto de cliente</span><img src="assets/ugc-f6.webp" alt="Multi Crossover Smith montado na casa de Mano L." loading="lazy" width="375" height="500"></div><div class="ugc-body"><q>No site tem o vídeo detalhado da montagem e ajudou muito. Estou gostando muito.</q><div class="ugc-who"><b>Mano L.</b><span class="st" aria-label="5 estrelas">★★★★★</span></div></div></article>
+    </div>
+  </div>
+  <div class="wrap"><p class="ugc-note">Fotos, vídeos e comentários enviados por clientes da MegaGym.</p></div>
+</section>
+
 <!-- KITS -->
 <section class="calc" id="kits">
   <div class="wrap">
@@ -1121,7 +1182,7 @@ body{background:#000}
   <div class="final-bg" aria-hidden="true"></div>
   <div class="wrap">
     <img class="final-smith rv" src="assets/smith-cut-600.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="800">
-    <h2 class="display rv">Chega de fila.<br><span class="o">Treine na sua.</span></h2>
+    <h2 class="display rv">Chega de fila.<br><span class="o">Treine na sua&nbsp;casa.</span></h2>
     <p class="lead rv">Smith, crossover e rack em um único equipamento, a partir de R$ 14.890 no Pix e com frete grátis na Black Friday*.</p>
     <p class="final-tm rv" data-tm>Black Friday termina em <span class="tmr"><b data-u="d">0</b><small>d</small><b data-u="h">00</b>:<b data-u="m">00</b>:<b data-u="s">00</b></span></p>
     <a href="#oferta" class="btn magnetic rv">Garantir o meu Crossover Smith
@@ -1331,9 +1392,9 @@ body{background:#000}
     [...el.childNodes].forEach(n=>{
       if(n.nodeType===3){
         const frag=document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(t=>{
+        n.textContent.split(/([ \t\r\n]+)/).forEach(t=>{
           if(!t)return;
-          if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(' '));return}
+          if(/^[ \t\r\n]+$/.test(t)){frag.appendChild(document.createTextNode(' '));return}
           const w=document.createElement('span');w.className='wd';const i=document.createElement('i');i.textContent=t;w.appendChild(i);frag.appendChild(w);
         });
         n.replaceWith(frag);
@@ -1514,6 +1575,36 @@ body{background:#000}
 
   ScrollTrigger.sort(); ScrollTrigger.refresh();
   window.addEventListener('load',()=>{ScrollTrigger.sort();ScrollTrigger.refresh()});
+})();
+</script>
+<script>
+/* Home gyms de clientes: setas, vídeo toca só quando visível, som sob demanda */
+(function(){
+  var sc=document.querySelector('.ugc-scroll'); if(!sc) return;
+  var prev=document.querySelector('[data-ugc="-1"]'), next=document.querySelector('[data-ugc="1"]');
+  function step(){var c=sc.querySelector('.ugc-card');return c?c.getBoundingClientRect().width+16:300}
+  function upd(){prev.disabled=sc.scrollLeft<4;next.disabled=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4}
+  prev.addEventListener('click',function(){sc.scrollBy({left:-step(),behavior:'smooth'})});
+  next.addEventListener('click',function(){sc.scrollBy({left:step(),behavior:'smooth'})});
+  sc.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+  var vids=[].slice.call(sc.querySelectorAll('video'));
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function silence(except){vids.forEach(function(v){if(v!==except){v.muted=true;var b=v.parentNode.querySelector('.ugc-snd');b.classList.remove('on');b.setAttribute('aria-label','Ativar som do vídeo')}})}
+  vids.forEach(function(v){
+    var b=v.parentNode.querySelector('.ugc-snd');
+    b.addEventListener('click',function(){
+      var ligar=v.muted; silence(v); v.muted=!ligar; b.classList.toggle('on',ligar);
+      b.setAttribute('aria-label',ligar?'Desativar som do vídeo':'Ativar som do vídeo');
+      if(ligar){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting&&e.intersectionRatio>=.6&&(!calm||!v.muted)){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      else if(!e.isIntersecting||e.intersectionRatio<.6){v.pause();if(!v.muted){silence(null)}}
+    })},{threshold:[0,.6]});
+    vids.forEach(function(v){io.observe(v)});
+  }
 })();
 </script>
 </body>
